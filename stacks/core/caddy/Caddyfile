@@ -1,25 +1,24 @@
 {
-    auto_https off
+	auto_https off
 }
 
-http://cloud.home:80 {
-
-    reverse_proxy nextcloud:80 {
-        header_up Host {host}
-        header_up X-Real-IP {remote_host}
-        header_up X-Forwarded-For {remote_host}
-        header_up X-Forwarded-Proto {scheme}
-    }
+http://cloud.home {
+	reverse_proxy nextcloud:80 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
 }
 
-http://portainer.home:80 {
+http://portainer.home.arpa {
+	reverse_proxy portainer:9000
+}
 
-    reverse_proxy portainer:9000
+http://adguard.home {
+	reverse_proxy adguard:80
 }
 
 :80 {
-
-    handle {
-        respond "Arnold Home Server"
-    }
+	respond "Arnold Home Server"
 }

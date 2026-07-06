@@ -1,7 +1,7 @@
 Home Server
 
 Hostname: homeserver
-IP: 192.168.2.105
+IP: 192.168.2.104
 
 Services
 

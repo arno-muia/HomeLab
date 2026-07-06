@@ -20,7 +20,7 @@ The server uses Docker Compose to manage containerized services. Services are or
 
 | Network     | Subnet          | Purpose                        | Connected Containers                     |
 |-------------|-----------------|--------------------------------|------------------------------------------|
-| `frontend`  | 172.19.0.0/16   | Public-facing services         | caddy, portainer, nextcloud              |
+| `frontend`  | 172.19.0.0/16   | Public-facing services         | caddy, portainer, nextcloud, adguard     |
 | `backend`   | 172.20.0.0/16   | Internal/database services     | nextcloud-db, nextcloud-redis, nextcloud |
 | `homeserver`| 172.18.0.0/16   | Reserved/unused                | (empty)                                  |
 
@@ -86,6 +86,7 @@ The server uses Docker Compose to manage containerized services. Services are or
 | MariaDB    | nextcloud-db    | mariadb:11                 | Up     | (internal)       |
 | Redis      | nextcloud-redis | redis:7-alpine             | Up     | (internal)       |
 | Samba      | samba           | dperson/samba:latest       | Up     | 139, 445         |
+| AdGuard    | adguard         | adguard/adguardhome:latest | Up     | 53, 3000         |
 
 ### Stopped/Test Containers
 
@@ -159,6 +160,7 @@ Caddy serves as the reverse proxy on port 80 using **hostname-based routing**. T
 |------------------|---------------------|--------------------------------|
 | `cloud.home`     | nextcloud:80        | Nextcloud cloud storage        |
 | `portainer.home` | portainer:9000      | Portainer management UI        |
+| `adguard.home`   | adguard:80          | AdGuard Home admin interface   |
 | `*` (default)    | "Arnold Home Server"| Default response               |
 
 **Note:** Caddy currently only listens on port 80 (HTTP). Port 443 is mapped in the compose file but no TLS configuration is present in the Caddyfile.
@@ -167,27 +169,28 @@ Caddy serves as the reverse proxy on port 80 using **hostname-based routing**. T
 
 | Service    | URL                                      | Port  |
 |------------|------------------------------------------|-------|
-| Caddy      | http://192.168.2.105                     | 80    |
+| Caddy      | http://192.168.2.104                     | 80    |
 | Portainer  | http://portainer.home                    | 80    |
-| Portainer  | https://192.168.2.105:9443               | 9443  |
-| Portainer  | http://192.168.2.105:8000                | 8000  |
+| Portainer  | https://192.168.2.104:9443               | 9443  |
+| Portainer  | http://192.168.2.104:8000                | 8000  |
 | Nextcloud  | http://cloud.home                        | 80    |
-| Nextcloud  | http://192.168.2.105:8080                | 8080  |
-| Samba      | \\192.168.2.105\Storage                  | 445   |
-| SSH        | ssh arno12@192.168.2.105                 | 22    |
+| Nextcloud  | http://192.168.2.104:8080                | 8080  |
+| Samba      | \\192.168.2.104\Storage                  | 445   |
+| SSH        | ssh arno12@192.168.2.104                 | 22    |
 
 **Note:** To use hostname-based URLs (`cloud.home`, `portainer.home`), add the following entries to your client's hosts file:
 
 ```
-192.168.2.105 cloud.home
-192.168.2.105 portainer.home
+192.168.2.104 cloud.home
+192.168.2.104 portainer.home
+192.168.2.104 adguard.home
 ```
 
 ## Current Project Status
 
 - **Project phase:** Initial setup / early deployment
 - **Git repository:** Initialized but no commits made
-- **Active stacks:** 4 (caddy, portainer, nextcloud, storage)
+- **Active stacks:** 5 (caddy, portainer, nextcloud, storage, adguard)
 - **Empty stacks:** 6 (database, games, jellyfin, media, monitoring, postgres)
 - **Backup strategy:** Not implemented (backup directories exist but are empty)
 - **Monitoring:** Not implemented

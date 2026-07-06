@@ -10,7 +10,7 @@
 | Attribute          | Value                    |
 |--------------------|--------------------------|
 | Hostname           | homeserver               |
-| Local IP           | 192.168.2.105            |
+| Local IP           | 192.168.2.104            |
 | OS                 | Ubuntu 26.04 LTS (Resolute Raccoon) |
 | Kernel             | 7.0.0-27-generic         |
 | Docker Engine      | 29.6.1                   |
@@ -83,6 +83,7 @@ All custom networks are created with `docker network create` and declared as `ex
 | Container      | Image                        | Status | Ports (Host)     | Networks          |
 |----------------|------------------------------|--------|------------------|-------------------|
 | caddy          | caddy:latest                 | Up     | 80, 443          | frontend          |
+| adguard        | adguard/adguardhome:latest   | Up     | 53, 3000         | frontend          |
 | portainer      | portainer/portainer-ce:lts   | Up     | 8000, 9443       | frontend          |
 | samba          | dperson/samba:latest         | Up     | 139, 445         | frontend          |
 | nextcloud      | nextcloud:latest             | Up     | 8080             | frontend, backend |
@@ -165,6 +166,7 @@ All custom networks are created with `docker network create` and declared as `ex
 | 445   | Samba      | TCP      | SMB/CIFS file sharing      |
 | 8000  | Portainer  | TCP      | Portainer HTTP endpoint    |
 | 8080  | Nextcloud  | TCP      | Nextcloud direct HTTP      |
+| 3000  | AdGuard    | TCP      | AdGuard legacy setup port   |
 | 9443  | Portainer  | TCP      | Portainer HTTPS UI         |
 
 ---
@@ -176,7 +178,8 @@ All custom networks are created with `docker network create` and declared as `ex
 - **Hostname-based routing:** Services are accessed via virtual hostnames (cloud.home, portainer.home)
 - **Internal DNS:** Docker container names used for service discovery (e.g., portainer:9000, nextcloud:80)
 - **No public domain:** Services are local-network only
-- **Client DNS resolution:** Requires hosts file entries on client machines (192.168.2.105 cloud.home, 192.168.2.105 portainer.home)
+- **Client DNS resolution:** Requires hosts file entries on client machines (192.168.2.104 cloud.home, 192.168.2.104 portainer.home
+- 192.168.2.104 adguard.home)
 
 ---
 
@@ -297,7 +300,7 @@ This allows Nextcloud to access the same shared files that Windows PCs access vi
 
 | Share name | Windows path | Linux path |
 |------------|--------------|------------|
-| Storage | `\\192.168.2.105\Storage` | `/srv/storage` |
+| Storage | `\\192.168.2.104\Storage` | `/srv/storage` |
 
 **Structure under the Storage share:**
 - `\Photography` → `/srv/storage/Photography`
@@ -307,6 +310,7 @@ This allows Nextcloud to access the same shared files that Windows PCs access vi
 - `\Backups` → `/srv/storage/Backups`
 - `\Shared` → `/srv/storage/Shared`
 - `\Projects` → `/srv/storage/Projects`
-- `\nextcloud` → **HIDDEN** (private Nextcloud data, not accessible)
+- `
+extcloud` → **HIDDEN** (private Nextcloud data, not accessible)
 
 **Credentials:** Username `arno12`, password stored in `/srv/docker/stacks/storage/.env`
