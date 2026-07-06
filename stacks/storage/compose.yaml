@@ -1,0 +1,27 @@
+services:
+
+  samba:
+    image: dperson/samba:latest
+    container_name: samba
+    restart: unless-stopped
+
+    ports:
+      - "139:139"
+      - "445:445"
+
+    environment:
+      - UID=1000
+      - GID=1000
+      - TZ=Africa/Nairobi
+      - USER=arno12;${SAMBA_PASSWORD}
+
+    volumes:
+      - /srv/storage:/srv/storage
+      - /srv/docker/data/samba:/etc/samba
+
+    networks:
+      - frontend
+
+networks:
+  frontend:
+    external: true

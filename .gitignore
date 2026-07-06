@@ -1,0 +1,38 @@
+# Environment files
+.env
+*.env
+*/.env
+
+# Persistent data
+data/
+volumes/
+backups/
+
+# Nextcloud data
+storage/nextcloud/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+
+# Certificates
+*.pem
+*.key
+*.crt
+
+# Logs
+*.log
+*.pid
+*.sock
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

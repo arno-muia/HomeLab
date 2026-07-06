@@ -1,0 +1,86 @@
+services:
+
+  mariadb:
+    image: mariadb:11
+    container_name: nextcloud-db
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+
+    volumes:
+      - /srv/docker/data/mariadb:/var/lib/mysql
+
+    networks:
+      - backend
+
+  redis:
+    image: redis:7-alpine
+
+    container_name: nextcloud-redis
+
+    restart: unless-stopped
+
+    volumes:
+      - /srv/docker/data/redis:/data
+
+    networks:
+      - backend
+
+  nextcloud:
+    image: nextcloud:latest
+
+    container_name: nextcloud
+
+    restart: unless-stopped
+
+    depends_on:
+      - mariadb
+      - redis
+
+    env_file:
+      - .env
+
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_HOST: mariadb
+
+      REDIS_HOST: redis
+
+      NEXTCLOUD_ADMIN_USER: ${NEXTCLOUD_ADMIN_USER}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD}
+
+    volumes:
+      - /srv/docker/data/nextcloud/html:/var/www/html
+      - /srv/storage/nextcloud:/var/www/html/data
+      - /srv/storage/Photography:/mnt/storage/Photography
+      - /srv/storage/Documents:/mnt/storage/Documents
+      - /srv/storage/Media:/mnt/storage/Media
+      - /srv/storage/Games:/mnt/storage/Games
+      - /srv/storage/Backups:/mnt/storage/Backups
+      - /srv/storage/Shared:/mnt/storage/Shared
+      - /srv/storage/Projects:/mnt/storage/Projects
+
+    ports:
+      - "8080:80"
+
+    networks:
+      - frontend
+      - backend
+
+networks:
+
+  frontend:
+    external: true
+
+  backend:
+    external: true

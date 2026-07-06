@@ -1,0 +1,26 @@
+services:
+
+  caddy:
+
+    image: caddy:latest
+
+    container_name: caddy
+
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+      - "443:443"
+
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - /srv/docker/data/caddy/data:/data
+      - /srv/docker/data/caddy/config:/config
+
+    networks:
+      - frontend
+
+networks:
+
+  frontend:
+    external: true
